@@ -15,7 +15,7 @@ namespace Library.Persistence
 
         public DbSet<Member> Member { get; init; }
 
-        public DbSet<BookIssue> IssueBook { get; init; }
+        public DbSet<BookIssue> BookIssue { get; init; }
 
  
     protected override void OnModelCreating(ModelBuilder modelBuilder)

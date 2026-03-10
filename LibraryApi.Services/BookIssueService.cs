@@ -1,12 +1,15 @@
 ﻿using Library.Persistence;
 using LibraryApi.Core.Dtos;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Net;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Reflection.Metadata.BlobBuilder;
 
 namespace LibraryApi.Services
 {
@@ -21,10 +24,45 @@ namespace LibraryApi.Services
             _logger = logger;
         }
 
-        public IEnumerable<BookIssue> GetIssues()
+        
+        public IEnumerable<IssuedBookDto> GetIssuedBook(int? memberId = null, int? bookId = null)
         {
-            return _appDbContext.IssueBook
-                .Select(book => new IssuedBookDto(book.Id, book.bookId, book.memberId, book.issueDate, book.returnDate);
-        }
+            IQueryable<BookIssue> query =  _appDbContext.BookIssue.AsQueryable();
+
+            if(memberId != null)
+            {
+                query = query.Where(m => m.Member.Id.Equals(memberId));
+            }
+            if(bookId != null)
+            {
+                query = query.Where(b => b.Book.Id.Equals(bookId));
+            }
+            IList<IssuedBookDto> books = query
+                                            .Include(m => m.Member)
+                                            .Include(b => b.Book)
+                                            .Select(i => new IssuedBookDto(
+                                                i.Id,
+                                                i.Member.Name,
+                                                i.Member.MemberType,
+                                                i.Book.Name,
+                                                i.IssueDate,
+                                                i.ReturnDate,
+                                                i.RenewDate
+                                                )).ToList();
+            return new ReadOnlyCollection<IssuedBookDto>(books);
+        } 
+     
+        //public IEnumerable<IssuedBookDto> GetIssuedBook()
+        //{
+        //    return _appDbContext.BookIssue
+        //        .Select(i => new IssuedBookDto(
+        //            i.Id,
+        //            i.Member.Name,
+        //            i.Member.MemberType,
+        //            i.Book.Name,
+        //            i.IssueDate,
+        //            i.ReturnDate)).ToList();
+           
+        //}
     }
 }

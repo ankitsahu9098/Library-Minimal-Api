@@ -19,7 +19,8 @@ namespace LibraryApi.Web
             builder.Services
                 .AddScoped<BookServices>()
                 .AddScoped<CategoryService>()
-                .AddScoped<MemberService>();
+                .AddScoped<MemberService>()
+                .AddScoped<BookIssueService>();
 
             var app = builder.Build();
 
@@ -29,8 +30,8 @@ namespace LibraryApi.Web
 
 
             apiGroup.MapCategoryEndpoints()
-                .MapCityEndpoints()
-                //;
+                .MapBookEndpoints()
+                .MapIssueBookEndpoints()
                 .MapMemberEndpoints();
 
 

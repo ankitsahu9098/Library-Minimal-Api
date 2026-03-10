@@ -7,10 +7,10 @@ namespace LibraryApi.Web.Endpoints
 {
     public static class BookEndpoints
     {
-        public static IEndpointRouteBuilder MapCityEndpoints(this IEndpointRouteBuilder endpoints)
+        public static IEndpointRouteBuilder MapBookEndpoints(this IEndpointRouteBuilder endpoints)
         {
-            ArgumentNullException.ThrowIfNull(endpoints);
-
+            ArgumentNullException.ThrowIfNull(endpoints); 
+               
             RouteGroupBuilder bookGroup = endpoints.MapMasterGroup().MapGroup("books");
             IEndpointRouteBuilder categoryGroup = endpoints.MapCategoryGroup();           
 

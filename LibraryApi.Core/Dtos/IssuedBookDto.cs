@@ -8,19 +8,25 @@ namespace LibraryApi.Core.Dtos
 {
     public sealed class IssuedBookDto
     {
-        public IssuedBookDto(int id, int bookId, int memberId, DateOnly isseDate, DateOnly returnDate)
+        public IssuedBookDto(int id, string name, string type, string bookName, DateOnly isseDate, DateOnly? returnDate, DateOnly? renewDate)
         {
             Id = id;
-            BookId = bookId;
-            MemberId = memberId;
+            MemberName = name;
+            MemberType = type;
+            BookName = bookName;
             IssueDate = isseDate;
-            RetuenDate = returnDate;
+            ReturnDate = returnDate;
+            RenewDate = renewDate;
         }
 
         public int Id { get; }
-        public int BookId { get; }
-        public int MemberId { get; }
+        public string MemberName { get; }
+        public string MemberType { get; }
+        public string BookName { get; }
         public DateOnly IssueDate { get; }
-        public DateOnly RetuenDate { get; }
+        public DateOnly? ReturnDate { get; }
+
+        public DateOnly? RenewDate { get; set; }
+
     }
 }
