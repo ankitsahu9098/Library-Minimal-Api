@@ -8,15 +8,14 @@ namespace Library.Persistence
 {
     public sealed class BookIssue
     {
-        public required int Id { get; set; }
+        public int Id { get; set; }
         public required int BookId { get; set; }
         public required int MemberId { get; set; }
         public DateOnly IssueDate { get; set; }
         public DateOnly? ReturnDate { get; set; }
         public DateOnly? RenewDate { get; set; }
-
-        public required Member Member { get; set; }
-        public required Book Book { get; set; }
+        public  Member? Member { get; set; }
+        public  Book? Book { get; set; }
 
     }
        

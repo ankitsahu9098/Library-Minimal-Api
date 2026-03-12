@@ -54,11 +54,11 @@ namespace LibraryApi.Services
             }
             catch (ConflictException ex)
             {
-                _logger.LogError(ex, $"Error while creating book with Name {request.Name} some conflict accured !...");
+                _logger.LogError(ex, $"Error while creating book with Name {request.Name} some conflict accured!");
             }
             catch (DbUpdateException ex)
             {
-                _logger.LogError(ex, $"Error while creating book with Name {request.Name} problem in execution in sql query! ...");
+                _logger.LogError(ex, $"Error while creating book with Name {request.Name} problem in execution in sql query!");
             }
             catch (Exception ex)
             {

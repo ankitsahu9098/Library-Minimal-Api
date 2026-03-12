@@ -13,6 +13,8 @@ namespace LibraryApi.Web.Endpoints
 
             RouteGroupBuilder issueBookGroup = endpoints.MapMasterGroup().MapGroup("issuedbook");
             issueBookGroup.MapGet("", GetIssuedDetails);
+            issueBookGroup.MapPost("member/{memberId:int}/book/{bookId:int}", CreateIssuedBook);
+
             return endpoints;
 
             
@@ -21,6 +23,33 @@ namespace LibraryApi.Web.Endpoints
         private static Ok<IEnumerable<IssuedBookDto>> GetIssuedDetails(BookIssueService service)
         {
             return TypedResults.Ok(service.GetIssuedBook());
+        }
+
+
+
+        /* public static IEndpointRouteBuilder MapIssuedBookGroup(this IEndpointRouteBuilder endpoints
+          {
+             return endpoints
+                 .MapGroup("issued");
+         }
+         public static IEndpointRouteBuilder MapIssuedBookEndpoints(this IEndpointRouteBuilder endpoints)
+         {
+             ArgumentNullException.ThrowIfNull(endpoints, nameof(endpoints));
+             IEndpointRouteBuilder issuedGroup = endpoints.MapIssueBookEndpoints(),'
+                 issuedGroup.MapPost("member/{memberId:int}/book/{bookId:int", CreateIssuedBook);
+         }
+        private static IResult AddIssuedBook(IssuedBookservice service, int bookid, int userid,
+        CreateIssuedBookRequest request)
+        {
+            BookIssedDto? issuedbook = service.AddIssuedBook(bookid, userid, request);
+            return issuedbook is null ? TypedResults.NotFound() : TypedResults.Ok(issuedbook);
+        }*/
+
+
+        private static IResult CreateIssuedBook(BookIssueService service, int memberId, int bookId)
+        {
+            IssuedBookDto? issuedBook = service.CreateBookIssue(memberId, bookId);
+            return issuedBook is null ? TypedResults.NotFound() : TypedResults.Ok(issuedBook);
         }
 
     }
