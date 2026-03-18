@@ -3,6 +3,7 @@ using LibraryApi.Core.Dtos;
 using LibraryApi.Core.Requests;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using System.Linq;
 
 namespace LibraryApi.Services
 {
@@ -19,7 +20,8 @@ namespace LibraryApi.Services
 
         public IEnumerable<BookDto> GetBooksList()
         {
-            return _dbContext.Book.Select(book => new BookDto(book.Id, book.Name, book.Publisher, book.Author))
+            return _dbContext.Book
+                .Select(book => new BookDto(book.Id, book.Name, book.Publisher, book.Author, book.Category.Name))
                 .ToList();
         }
 
@@ -27,13 +29,14 @@ namespace LibraryApi.Services
         public IEnumerable<BookDto> GetBooksByCategory(int categoryId)
         {
             return _dbContext.Book
-                .Where(book => book.CategoryId == categoryId) 
-                .Select(book => new BookDto(    
+                .Where(book => book.CategoryId == categoryId)
+                .Select(book => new BookDto(
                         book.Id,
-                        book.Name, 
+                        book.Name,
                         book.Publisher,
-                        book.Author
-                
+                        book.Author,
+                        book.Category.Name
+
                         ))
                 .ToList();
            
@@ -50,7 +53,7 @@ namespace LibraryApi.Services
                 book = new Book { Name = request.Name, Price = request.Price, Publisher = request.Publisher, Author = request.Author, CategoryId = request.CategoryId };
                 _dbContext.Book.Add(book);
                 _dbContext.SaveChanges();
-                return new BookDto(book.Id, book.Name, book.Publisher, book.Author);
+                return new BookDto(book.Id, book.Name, book.Publisher, book.Author, book.Category.Name);
             }
             catch (ConflictException ex)
             {

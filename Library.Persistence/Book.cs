@@ -15,7 +15,7 @@ namespace Library.Persistence
         public required string Author { get; set; }
         public int CategoryId { get; set; }
 
-        public Category Category { get; set; }
+        public Category? Category { get; set; }
       
 
     }
