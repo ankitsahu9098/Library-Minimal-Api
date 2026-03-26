@@ -69,6 +69,22 @@ namespace LibraryApi.Services
             }
             return null;
         }
+        public BookDto? UpdateBook(int id, UpdateBookRequest request)
+        {
+            try
+            {
+                Book? book = _dbContext.Book.Find(id);
+                if(book is null)
+                {
+                    return null;
+                }
+                book.Name = request.Name;
+                book.Price = request.Price;
+                book.Publisher = request.Publisher;
+                book.Author = request.Auther;
+                book.Category = request.Category;
+            }
+        }
 
     }
 }
