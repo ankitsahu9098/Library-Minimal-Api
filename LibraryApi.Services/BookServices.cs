@@ -25,7 +25,7 @@ namespace LibraryApi.Services
                 .ToList();
         }
 
-       
+
         public IEnumerable<BookDto> GetBooksByCategory(int categoryId)
         {
             return _dbContext.Book
@@ -39,7 +39,7 @@ namespace LibraryApi.Services
 
                         ))
                 .ToList();
-           
+
         }
         public BookDto? CreateBook(CreateBookRequest request)
         {
@@ -71,20 +71,39 @@ namespace LibraryApi.Services
         }
         public BookDto? UpdateBook(int id, UpdateBookRequest request)
         {
-            try
-            {
-                Book? book = _dbContext.Book.Find(id);
-                if(book is null)
-                {
-                    return null;
-                }
-                book.Name = request.Name;
-                book.Price = request.Price;
-                book.Publisher = request.Publisher;
-                book.Author = request.Auther;
-                book.Category = request.Category;
-            }
-        }
 
+            Book? book = _dbContext.Book.Find(id);
+            if (book is null)
+            {
+                throw new KeyNotFoundException($"Book with id {id} not found");
+            }
+            if (request is null)
+            {
+                throw new ArgumentNullException(nameof(request));
+            }
+            Category? category = _dbContext.Category.Find(request.CategoryId);
+            book.Name = request.Name;
+            book.Price = request.Price;
+            book.Publisher = request.Publisher;
+            book.Author = request.Author;
+            book.CategoryId = request.CategoryId;
+
+            _dbContext.SaveChanges();
+
+            return new BookDto(book.Id, book.Name, book.Publisher, book.Author, category.Name);
+
+
+        }
+        public void DeleteBook(int id)
+        {
+            Book? book = _dbContext.Book.Find(id);
+            if (book is null)
+            {
+                throw new KeyNotFoundException($"Book with id {id} not found");
+            }
+            _dbContext.Book.Remove(book);
+            _dbContext.SaveChanges();
+        }
     }
 }
+
